@@ -2,6 +2,19 @@
 
 A compact, iOS-widget-style system monitor desktop app built with **Tauri v2**, **Svelte 5**, and **Rust**.
 
+## Download & Run
+
+Pre-built binaries are available for **macOS (Apple Silicon)**. No install required -- just download and launch.
+
+| File | Size | How to use |
+| ---- | ---- | ---------- |
+| [SoSystemMonitoring.dmg](src-tauri/target/release/bundle/dmg/SoSystemMonitoring_0.1.0_aarch64.dmg) | 3.0 MB | Mount the DMG, drag to Applications |
+| [SoSystemMonitoring.app](src-tauri/target/release/bundle/macos/SoSystemMonitoring.app) | 8.5 MB | Double-click to run directly |
+
+> No Node.js, Rust, or any other runtime needed on your machine.
+
+If macOS blocks the app ("unidentified developer"), right-click the app and choose **Open**, then confirm.
+
 ## Features
 
 - **CPU gauge** -- ring gauge showing overall CPU usage; click to open a per-core detail window with live bars for every core
@@ -22,13 +35,17 @@ A compact, iOS-widget-style system monitor desktop app built with **Tauri v2**, 
 | Desktop  | Tauri v2             |
 | Bundler  | Vite                 |
 
-## Prerequisites
+---
+
+## Building from Source
+
+### Prerequisites
 
 - **Node.js** >= 18
 - **Rust** toolchain (install via [rustup](https://rustup.rs/))
 - Platform-specific dependencies for Tauri: see [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
 
-## Development
+### Development
 
 ```bash
 # Install frontend dependencies
@@ -40,47 +57,19 @@ npm run tauri dev
 
 This launches Vite on `localhost:1420` and opens the Tauri window pointing at it. Changes to Svelte files hot-reload instantly; changes to Rust files trigger a recompile.
 
-## Building a Distributable Executable
-
-Tauri apps compile to a **native executable** with no runtime dependencies. The final binary embeds both the Rust backend and the web frontend.
+### Production Build
 
 ```bash
 npm run tauri build
 ```
 
-Build output is placed in:
-
-```
-src-tauri/target/release/bundle/
-```
+Output goes to `src-tauri/target/release/bundle/`:
 
 | Platform | Output                                 |
 | -------- | -------------------------------------- |
 | macOS    | `.app` bundle + `.dmg` installer       |
 | Windows  | `.exe` + `.msi` / `.nsis` installer    |
 | Linux    | binary + `.deb` / `.AppImage` / `.rpm` |
-
-The standalone `.app` (macOS) or `.exe` (Windows) can be distributed and run directly -- no Node.js or Rust needed on the target machine.
-
-### Pre-built artifacts (macOS arm64)
-
-The current build has already been generated:
-
-| Artifact | Path | Size |
-| -------- | ---- | ---- |
-| Raw binary | `src-tauri/target/release/so-system-monitoring` | 8.4 MB |
-| App bundle | `src-tauri/target/release/bundle/macos/SoSystemMonitoring.app` | 8.5 MB |
-| DMG installer | `src-tauri/target/release/bundle/dmg/SoSystemMonitoring_0.1.0_aarch64.dmg` | 3.0 MB |
-
-To run the app bundle directly:
-
-```bash
-open src-tauri/target/release/bundle/macos/SoSystemMonitoring.app
-```
-
-Or mount the DMG and drag to Applications like any macOS app.
-
-### Build targets
 
 To build for specific targets only, edit `"targets"` in `src-tauri/tauri.conf.json`:
 
